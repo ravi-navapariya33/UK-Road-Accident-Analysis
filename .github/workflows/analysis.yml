@@ -1,0 +1,26 @@
+name: Road safety analysis
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'data/download_data.py'
+      - 'requirements.txt'
+      - '.github/workflows/analysis.yml'
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python data/download_data.py
+      - run: python src/analysis.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: road-safety-results
+          path: outputs/
